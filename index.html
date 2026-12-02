@@ -595,7 +595,7 @@ body.canvas #scroller{padding-bottom:58dvh}
             <h3><span class="snum">3</span> גודל ומראה</h3>
             <div class="row"><label>גודל האותיות</label><input type="range" data-cfg="fsize" min="7" max="20" step="0.5"><span class="val" data-for="fsize"></span></div>
             <div class="row"><label>רווח בין שורות</label><input type="range" data-cfg="lh" min="1.1" max="2.4" step="0.05"><span class="val" data-for="lh"></span></div>
-            <div class="row"><label>רוחב השוליים</label><input type="range" id="simpleMargin" min="8" max="30" step="1"><span class="val" id="simpleMarginV"></span></div>
+            <div class="row"><label>רוחב השוליים</label><input type="range" id="simpleMargin" min="8" max="30" step="0.5"><span class="val" id="simpleMarginV"></span></div>
             <div class="row"><label>מספור עמודים</label><span class="sw"><input type="checkbox" data-cfg="pnOn"><i></i></span></div>
             <div style="font-size:12.5px;color:#3b3d42;margin:10px 0 6px">ערכת צבע</div>
             <div class="palrow" id="palRow2"></div>
@@ -735,10 +735,10 @@ body.canvas #scroller{padding-bottom:58dvh}
               <span class="sw"><input type="checkbox" data-cfg="mirror"><i></i></span>
             </div>
             <div class="hint">כשמסומן — הצד הפנימי (ליד ההידוק) מקבל שוליים רחבים יותר, לסירוגין בין עמוד לעמוד.</div>
-            <div class="row"><label>עליון</label><input type="range" data-cfg="mTop" min="5" max="45" step="1"><span class="val" data-for="mTop"></span></div>
-            <div class="row"><label>תחתון</label><input type="range" data-cfg="mBot" min="5" max="45" step="1"><span class="val" data-for="mBot"></span></div>
-            <div class="row"><label>פנימי</label><input type="range" data-cfg="mIn" min="5" max="45" step="1"><span class="val" data-for="mIn"></span></div>
-            <div class="row"><label>חיצוני</label><input type="range" data-cfg="mOut" min="5" max="45" step="1"><span class="val" data-for="mOut"></span></div>
+            <div class="row"><label>עליון</label><input type="range" data-cfg="mTop" min="5" max="45" step="0.5"><span class="val" data-for="mTop"></span></div>
+            <div class="row"><label>תחתון</label><input type="range" data-cfg="mBot" min="5" max="45" step="0.5"><span class="val" data-for="mBot"></span></div>
+            <div class="row"><label>פנימי</label><input type="range" data-cfg="mIn" min="5" max="45" step="0.5"><span class="val" data-for="mIn"></span></div>
+            <div class="row"><label>חיצוני</label><input type="range" data-cfg="mOut" min="5" max="45" step="0.5"><span class="val" data-for="mOut"></span></div>
           </div>
 
           <div class="grp">
@@ -1375,7 +1375,7 @@ body.canvas #scroller{padding-bottom:58dvh}
 
 <div class="modal" id="help">
   <div class="sheetbox">
-    <h2>מדריך עבודה <span style="font-size:12px;font-weight:400;color:var(--muted)">· גרסה 7.4</span></h2>
+    <h2>מדריך עבודה <span style="font-size:12px;font-weight:400;color:var(--muted)">· גרסה 7.5</span></h2>
 
     <p style="background:var(--wine-soft);padding:9px 11px;border-radius:6px"><b>בקצרה:</b> בחר פורמט ← הכנס טקסט ← בחר צבע ← תצוגת הדפסה ← הדפסה. כל השאר הוא ליטוש.</p>
 
@@ -2466,6 +2466,7 @@ function tocPages(entries,total){
 /* ================= רינדור ================= */
 let ALL=[];
 function render(){
+  kBalance();
   measure.innerHTML="";
   const blocks=parseSource(currentSource()); qdMark(blocks);
   const {pages,toc}=paginate(blocks);
@@ -2609,6 +2610,17 @@ const ZED=ZoomCtl({scroll:"#scroller",sizer:"#zoomSizer",host:"#preview",label:"
   widthPx:()=>{ const g=marksGeom(); const w=g.on?g.sw:pageDims().w; return w*(96/25.4); }});
 function applyZoom(){ ZED.apply(); }
 
+/* ================= קונטרס מקופל — שוליים מאוזנים =================
+   דף A4 לרוחב = שני עמודי A5. כל עמוד מקבל שוליים שווים מימין ומשמאל,
+   כך שנשאר מקום שווה להידוק בקיפול ואין צד צפוף וצד ריק.
+   המידות נבדקו בהדפסה ביתית (A4, 100%): 15.5 מ״מ בכל צד, 11 למעלה. */
+const KGEOM={mTop:11,mBot:8,mIn:15.5,mOut:15.5};
+function kGeomApply(){ Object.assign(CFG,KGEOM); CFG.kGeom=2; }
+function kBalance(){
+  if(CFG.out!=="booklet")return;
+  if(CFG.kGeom!==2){ kGeomApply(); return; }
+  if(+CFG.mIn!==+CFG.mOut){ const v=Math.max(+CFG.mIn,+CFG.mOut); CFG.mIn=CFG.mOut=v; }
+}
 /* ================= הדפסה ================= */
 function imposition(n,rtl,per){
   const sheets=[];
@@ -2638,7 +2650,10 @@ function buildPrint(){
     if(label)s.dataset.label=label;
     if(nodes.length>1){ const d=document.createElement("div"); d.className="duo";
       d.style.width=MM(sheetW); d.style.height=MM(sheetH);
-      nodes.forEach(n=>d.appendChild(n)); s.appendChild(d); }
+      nodes.forEach(n=>d.appendChild(n)); s.appendChild(d);
+      if(CFG.out==="booklet"){ ["top","bottom"].forEach(side=>{ const t=document.createElement("i");
+        t.style.cssText="position:absolute;left:50%;"+side+":0.7mm;width:0;height:4mm;border-left:0.15mm solid #777;pointer-events:none";
+        s.appendChild(t); }); } }
     else s.appendChild(nodes[0]);
     root.appendChild(s); return s;
   };
@@ -2724,6 +2739,8 @@ function bindGeneric(){
       let v=inp.type==="checkbox"?inp.checked:inp.value;
       if(inp.type==="number"||inp.type==="range")v=parseFloat(v);
       CFG[key]=v;
+      if(CFG.out==="booklet"&&(key==="mIn"||key==="mOut")){ CFG.mIn=CFG.mOut=v; CFG.kGeom=2; }
+      if(key==="out"&&v==="booklet")kGeomApply();
       if(key==="pressMode"&&v)CFG.out="pages";
       if(key==="cvPaper"&&v!=="custom")CFG.cvCaliper=parseFloat(v);
       if(key==="cvBind")CFG.cvAllow=(v==="hard")?4:(v==="perfect")?1.5:0;
@@ -2811,6 +2828,7 @@ function showRepag(on){
 }
 function schedule(){
   clearTimeout(tmr);
+  kBalance();
   save();
   if(LASTPAGES>150){ DIRTY=true; showRepag(true); return; }  // ספר גדול — עימוד ידני
   const d=LASTPAGES>60?1200:220;
@@ -3637,7 +3655,7 @@ function homeRender(){
 function setCurWork(n){
   CURWORK=n||"";
   const el=$("#curWork");
-  if(el)el.textContent=CURWORK?CURWORK:"עימוד חוברות · 7.4";
+  if(el)el.textContent=CURWORK?CURWORK:"עימוד חוברות · 7.5";
   const wn=$("#workName"); if(wn)wn.value=CURWORK;
 }
 function newWorkAs(n,over){
@@ -4042,7 +4060,7 @@ function startOpen(){
 const STPRESET={
   kuntres:{label:"קונטרס",cfg:{pageSize:"A5",orient:"portrait",out:"booklet",sheetPaper:"A4",cols:1,
     mastOn:false,palette:"bw",pnOn:true,pnPos:"bottom-center",uiMode:"simple",
-    jobBind:"הידוק אמצע (קונטרס)",mirror:true,vjust:true}},
+    jobBind:"הידוק אמצע (קונטרס)",mirror:true,vjust:true,mTop:11,mBot:8,mIn:15.5,mOut:15.5,kGeom:2}},
   alon:{label:"עלון",cfg:{pageSize:"A4",orient:"portrait",out:"pages",sheetPaper:"auto",cols:2,colGap:9,
     colLine:true,mastOn:true,mastStyle:"band",palette:"wine",pnOn:false,rhOn:false,
     fsize:10.5,uiMode:"pro",tab:"p-alon",jobBind:"ללא כריכה (דף בודד)"}},
@@ -4224,7 +4242,7 @@ function lookFill(){
     '<small style="display:block;font-weight:400;font-size:11px;color:var(--muted);margin-top:2px">'+x.d+'</small></button>').join("");
 }
 function simpleMarginSync(){
-  const m=Math.round((+CFG.mTop + +CFG.mBot + +CFG.mIn + +CFG.mOut)/4);
+  const m=CFG.out==="booklet"?+CFG.mIn:Math.round((+CFG.mTop + +CFG.mBot + +CFG.mIn + +CFG.mOut)/4);
   const el=$("#simpleMargin"); if(el)el.value=m;
   const v=$("#simpleMarginV"); if(v)v.textContent=m+"מ״מ";
 }
@@ -4310,7 +4328,8 @@ $("#simpleText").addEventListener("input",()=>{
 });
 $("#simpleMargin").addEventListener("input",e=>{
   const m=+e.target.value;
-  CFG.mTop=m; CFG.mBot=Math.round(m*1.1); CFG.mOut=Math.round(m*0.82); CFG.mIn=Math.round(m*1.15);
+  if(CFG.out==="booklet"){ CFG.mIn=CFG.mOut=m; CFG.mTop=Math.round(m*0.72); CFG.mBot=Math.round(m*0.52); CFG.kGeom=2; }
+  else { CFG.mTop=m; CFG.mBot=Math.round(m*1.1); CFG.mOut=Math.round(m*0.82); CFG.mIn=Math.round(m*1.15); }
   $("#simpleMarginV").textContent=m+"מ״מ";
   schedule();
 });
@@ -4896,7 +4915,7 @@ dir:"קובע מאיזה צד מתחיל הספר. בעברית העמוד הר�
 mirror:"בספר כרוך הצד שליד ההידוק צריך שוליים רחבים יותר, אחרת האותיות נבלעות בקיפול. כשמסומן — השוליים מתחלפים אוטומטית בין עמוד ימני לשמאלי.",
 mTop:"המרחק מקצה הדף העליון עד תחילת הטקסט. הכותרת הרצה יושבת בתוך השטח הזה.",
 mBot:"המרחק מקצה הדף התחתון. מספר העמוד וההערות יושבים בשטח הזה.",
-mIn:"השוליים בצד ההידוק — הצד שנעלם חלקית בקיפול. כדאי 15–20 מ״מ בחוברת עבה.",
+mIn:"השוליים בצד ההידוק — הצד שנעלם חלקית בקיפול. בקונטרס מקופל הם תמיד שווים לחיצוניים, כדי שכל עמוד ייצא מאוזן.",
 mOut:"השוליים בצד החיצוני, שבו אוחזים את הדף. אפשר לצמצם כדי להרוויח שטח טקסט.",
 cols:"חלוקת העמוד לטורים. שני טורים הם הסטנדרט בספרי קודש — השורות קצרות והעין לא מתעייפת.",
 colGap:"הרווח הלבן בין טור לטור. צר מדי והטורים נבלעים זה בזה, רחב מדי ומבזבז שטח.",
@@ -5299,7 +5318,7 @@ function qBuild(type,name){
      h1:{size:22,weight:700,style:"normal",align:"start",deco:"none",before:2,after:4,track:0},
      h2:{size:14,weight:700,style:"normal",align:"start",deco:"under",before:7,after:3,track:0},
      jobBind:"ללא כריכה (דף בודד)"},
-   kuntres:{pageSize:"A5",out:"booklet",sheetPaper:"A4",cols:1,mTop:14,mBot:16,mIn:16,mOut:12,
+   kuntres:{pageSize:"A5",out:"booklet",sheetPaper:"A4",cols:1,mTop:11,mBot:8,mIn:15.5,mOut:15.5,kGeom:2,
      fsize:11,lh:1.58,pspace:3,coverOn:true,coverTitle:name,frame:"double",frameScope:"cover",frameInset:7,lookPick:"classic",
      pnOn:true,pnPos:"bottom-center",pnFmt:"heb",pnSkipFirst:true,ornDiv:"flourish",
      h1:{size:17,weight:700,style:"normal",align:"center",deco:"none",before:6,after:4,track:0},
@@ -5894,6 +5913,14 @@ function ppHomeRender(g,warn){
     seg("ppDup",[["auto","הופכת לבד<br>(דו־צדדי)"],["manual","ידנית<br>(צד א׳ ואז ב׳)"],["single","צד אחד<br>בלבד"]],dup)+
     '</div>';
 
+  if(folded){
+    h+='<div class="ppcard"><h5>לפני שמדפיסים — לבדוק את גודל הנייר</h5>'+
+      'בחלון ההדפסה, בשורה «גודל נייר», חייב להיות כתוב <b>A4</b> (או ISO A4). '+
+      'אם כתוב שם <b>Letter</b> — לשנות ל־A4. עם Letter המדפסת מקטינה ומזיזה את הדף, והשוליים יוצאים עקומים: צד אחד צפוף וצד אחד ריק.'+
+      '<div style="margin-top:7px">קנה מידה: <b>100%</b> («גודל אמיתי»), לא «התאם לדף».</div>'+
+      '<div style="margin-top:7px">בדיקה בדף ניסיון: שני הקווים הקטנים, למעלה ולמטה, צריכים לצאת <b>בדיוק על קו הקיפול</b>, והשוליים שווים משני צידי כל עמוד.</div>'+
+      '</div>';
+  }
   if(dup==="auto"){
     h+='<div class="ppcard"><h5>בחלון ההדפסה של הטלפון</h5><ol>'+
       '<li>נייר: <b>'+(folded?"A4":(SHEET_PAPER[CFG.sheetPaper]?"A4":"בגודל החוברת"))+'</b></li>'+
@@ -6211,7 +6238,7 @@ function specText(){
   L.push("");
   L.push("חשוב:");
   L.push("• העמודים בקובץ בסדר קריאה, אחד אחרי השני — העימוד לגיליונות אצלכם.");
-  if(CFG.mirror)L.push("• השוליים נגדיים: הצד הפנימי ("+CFG.mIn+" מ״מ) רחב מהחיצוני ("+CFG.mOut+" מ״מ), לטובת ההידוק.");
+  if(CFG.mirror&&+CFG.mIn!==+CFG.mOut)L.push("• השוליים נגדיים: הצד הפנימי ("+CFG.mIn+" מ״מ) רחב מהחיצוני ("+CFG.mOut+" מ״מ), לטובת ההידוק.");
   L.push("• הגופנים מוטמעים בקובץ ה־PDF. נא לא להחליף גופן.");
   L.push("• נא לא לשנות קנה מידה — 100% בלבד.");
   L.push("• הקובץ הופק ב־RGB. אם נדרשת המרה ל־CMYK, נא להמיר אצלכם ולשלוח הדמיה לאישור.");
