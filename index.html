@@ -595,7 +595,10 @@ body.canvas #scroller{padding-bottom:58dvh}
             <h3><span class="snum">3</span> גודל ומראה</h3>
             <div class="row"><label>גודל האותיות</label><input type="range" data-cfg="fsize" min="7" max="20" step="0.5"><span class="val" data-for="fsize"></span></div>
             <div class="row"><label>רווח בין שורות</label><input type="range" data-cfg="lh" min="1.1" max="2.4" step="0.05"><span class="val" data-for="lh"></span></div>
-            <div class="row"><label>רוחב השוליים</label><input type="range" id="simpleMargin" min="8" max="30" step="0.5"><span class="val" id="simpleMarginV"></span></div>
+            <div class="row"><label>רוחב השוליים</label><input type="range" id="simpleMargin" min="5" max="30" step="0.5"><span class="val" id="simpleMarginV"></span></div>
+            <div class="seg" id="mgPre" style="margin:2px 0 6px"><button data-m="10">צרים</button><button data-m="12.5">בינוניים</button><button data-m="15.5">רגילים</button><button data-m="19">רחבים</button></div>
+            <div class="row"><label>מספר מדויק</label><input type="number" id="mgNum" inputmode="decimal" min="3" max="40" step="0.5" style="width:84px;padding:5px 7px;border:1px solid var(--line);border-radius:8px;font:inherit"><span class="val">מ״מ</span></div>
+            <div class="hint" id="mgHint" style="font-size:12px;color:var(--muted);margin:-2px 0 6px"></div>
             <div class="row"><label>מספור עמודים</label><span class="sw"><input type="checkbox" data-cfg="pnOn"><i></i></span></div>
             <div style="font-size:12.5px;color:#3b3d42;margin:10px 0 6px">ערכת צבע</div>
             <div class="palrow" id="palRow2"></div>
@@ -1375,7 +1378,7 @@ body.canvas #scroller{padding-bottom:58dvh}
 
 <div class="modal" id="help">
   <div class="sheetbox">
-    <h2>מדריך עבודה <span style="font-size:12px;font-weight:400;color:var(--muted)">· גרסה 7.5</span></h2>
+    <h2>מדריך עבודה <span style="font-size:12px;font-weight:400;color:var(--muted)">· גרסה 7.6</span></h2>
 
     <p style="background:var(--wine-soft);padding:9px 11px;border-radius:6px"><b>בקצרה:</b> בחר פורמט ← הכנס טקסט ← בחר צבע ← תצוגת הדפסה ← הדפסה. כל השאר הוא ליטוש.</p>
 
@@ -3655,7 +3658,7 @@ function homeRender(){
 function setCurWork(n){
   CURWORK=n||"";
   const el=$("#curWork");
-  if(el)el.textContent=CURWORK?CURWORK:"עימוד חוברות · 7.5";
+  if(el)el.textContent=CURWORK?CURWORK:"עימוד חוברות · 7.6";
   const wn=$("#workName"); if(wn)wn.value=CURWORK;
 }
 function newWorkAs(n,over){
@@ -4245,6 +4248,9 @@ function simpleMarginSync(){
   const m=CFG.out==="booklet"?+CFG.mIn:Math.round((+CFG.mTop + +CFG.mBot + +CFG.mIn + +CFG.mOut)/4);
   const el=$("#simpleMargin"); if(el)el.value=m;
   const v=$("#simpleMarginV"); if(v)v.textContent=m+"מ״מ";
+  const nb=$("#mgNum"); if(nb&&document.activeElement!==nb)nb.value=m;
+  $$("#mgPre button").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.m===m)));
+  const h=$("#mgHint"); if(h)h.textContent=CFG.out==="booklet"?"בקונטרס מקופל: אותו מרחק מימין ומשמאל בכל עמוד, כולל צד ההידוק.":"";
 }
 function simpleInfo(){
   const el=$("#simpleInfo"); if(!el)return;
@@ -4326,13 +4332,15 @@ $("#simpleText").addEventListener("input",()=>{
   clearTimeout(tmr); tmr=setTimeout(()=>{ try{render();simpleInfo();}catch(e){} },LASTPAGES>60?1000:260);
   save();
 });
-$("#simpleMargin").addEventListener("input",e=>{
-  const m=+e.target.value;
+function setSimpleMargin(m){
+  m=Math.min(40,Math.max(3,Math.round(2*m)/2));
   if(CFG.out==="booklet"){ CFG.mIn=CFG.mOut=m; CFG.mTop=Math.round(m*0.72); CFG.mBot=Math.round(m*0.52); CFG.kGeom=2; }
   else { CFG.mTop=m; CFG.mBot=Math.round(m*1.1); CFG.mOut=Math.round(m*0.82); CFG.mIn=Math.round(m*1.15); }
-  $("#simpleMarginV").textContent=m+"מ״מ";
-  schedule();
-});
+  simpleMarginSync(); paint(); schedule();
+}
+$("#simpleMargin").addEventListener("input",e=>setSimpleMargin(+e.target.value));
+$("#mgPre").addEventListener("click",e=>{ const b=e.target.closest("button[data-m]"); if(b)setSimpleMargin(+b.dataset.m); });
+$("#mgNum").addEventListener("change",e=>{ const v=parseFloat(String(e.target.value).replace(",",".")); if(isFinite(v))setSimpleMargin(v); else simpleMarginSync(); });
 $("#simplePrev").onclick=()=>{ $("#btnPP").click(); };
 $("#simplePrint").onclick=()=>doPrint();
 $("#simpleFile").addEventListener("change",e=>{
