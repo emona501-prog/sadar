@@ -512,6 +512,36 @@ body.canvas #scroller{padding-bottom:58dvh}
 .ppbar #ppInfo{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .ppbar #ppFit{flex:none}
 .ppbar .sp{flex:1}
+[class^=ic-]{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.22em;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;font-style:normal}
+.ic-img{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='16' rx='2'/%3E%3Ccircle cx='8.5' cy='9.5' r='1.6'/%3E%3Cpath d='M21 16l-5-5-8 9'/%3E%3C/svg%3E")}
+.ic-del{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6'/%3E%3C/svg%3E")}
+.ic-prn{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 8V3h10v5M7 17H4v-7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v7h-3'/%3E%3Crect x='7' y='14' width='10' height='7'/%3E%3C/svg%3E")}
+.ic-pen{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20l1-5L16 4l4 4L9 19l-5 1zM14 6l4 4'/%3E%3C/svg%3E")}
+.ic-grid{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='8' height='8' rx='1'/%3E%3Crect x='13' y='3' width='8' height='8' rx='1'/%3E%3Crect x='3' y='13' width='8' height='8' rx='1'/%3E%3Crect x='13' y='13' width='8' height='8' rx='1'/%3E%3C/svg%3E")}
+.ic-file{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6'/%3E%3C/svg%3E")}
+.ic-book{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 6c-2-2-5-2-8-1v13c3-1 6-1 8 1 2-2 5-2 8-1V5c-3-1-6-1-8 1zM12 6v13'/%3E%3C/svg%3E")}
+.ic-dn{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v11M7 11l5 5 5-5M5 20h14'/%3E%3C/svg%3E")}
+.ic-up{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 16V5M7 9l5-5 5 5M5 20h14'/%3E%3C/svg%3E")}
+.ic-home{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 11l8-7 8 7M6 10v10h12V10M10 20v-6h4v6'/%3E%3C/svg%3E")}
+.ic-pal{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Ccircle cx='8' cy='10' r='1'/%3E%3Ccircle cx='12' cy='7.5' r='1'/%3E%3Ccircle cx='16' cy='10' r='1'/%3E%3Cpath d='M12 21c-1.5 0-2-1.5-1-2.5s.5-2.5 2-2.5h3'/%3E%3C/svg%3E")}
+.ppbar .wsb{display:none;background:#2e3138;border:1px solid #43464f;color:#e4dfd4;border-radius:9px;padding:7px 9px;font-size:13px;font-family:inherit;flex:none;white-space:nowrap}
+body.ws .ppbar .wsb{display:inline-block}
+body.ws #ppClose,body.ws #ppInfo{display:none}
+.ppbar #ppMore{width:32px;height:32px;font-size:17px}
+.ppbar #ppUndo{width:32px;height:32px;font-size:16px}
+#ppMoreRow{display:none;align-items:center;gap:6px;padding:6px 8px;background:#23262d;color:#cfcac0;font-size:12.5px;flex:none;border-top:1px solid #3a3e47}
+#ppMoreRow.on{display:flex}
+#ppMoreRow .zbtn{width:30px;height:30px;font-size:15px;padding:0;flex:none}
+#ppMoreRow #ppFit,#ppMoreRow #ppAdv{flex:none;background:#2e3138;border:1px solid #43464f;color:#e4dfd4;border-radius:8px;padding:6px 9px;font-size:12.5px;font-family:inherit}
+#ppMoreRow #ppAdv{display:none;margin-inline-start:auto}
+body.ws #ppMoreRow #ppAdv{display:inline-block}
+#quick.over{z-index:86}
+#qStep2{padding-bottom:86px}
+#qMake{position:fixed;bottom:10px;left:13px;right:13px;width:auto;max-width:614px;margin:0 auto;z-index:3;box-shadow:0 6px 22px rgba(0,0,0,.55)}
+#qStep2 details{margin-top:12px;background:#23262d;border:1px solid #3a3e47;border-radius:10px;padding:2px 11px 9px}
+#qStep2 summary{padding:10px 0 6px;font-size:14px;color:#e8e4da;cursor:pointer}
+#qStep2 summary small{color:#9c978c;font-weight:400}
+
 .ppscroll{flex:1;overflow:auto;padding:16px 8px 40px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;direction:ltr}
 #ppSizer{position:relative;margin:0 auto}
 #ppPages{transform-origin:0 0;position:absolute;top:0;left:0}
@@ -546,7 +576,7 @@ body.canvas #scroller{padding-bottom:58dvh}
       <button id="swPrev" aria-pressed="false">תצוגה</button>
     </div>
     <button class="tbtn" id="noSave" style="display:none;background:#5a2830;border-color:#7d3a44;color:#f2c9c4;font-size:11px;padding:6px 8px"></button>
-    <button class="tbtn" id="btnQuick" title="עריכת הטקסט והמדורים" style="display:none;padding:7px 10px">✍️ טקסט</button>
+    <button class="tbtn" id="btnQuick" title="עריכת הטקסט והמדורים" style="display:none;padding:7px 10px"><i class=ic-pen></i> טקסט</button>
     <button class="tbtn" id="btnUndo" title="צעד אחורה" style="padding:7px 10px">↶</button>
     <button class="tbtn ghost" id="btnHelp">?</button>
     <button class="tbtn" id="btnPP">תצוגת הדפסה</button>
@@ -1278,13 +1308,13 @@ body.canvas #scroller{padding-bottom:58dvh}
 <div id="home">
   <div class="hwrap">
     <div class="hhead"><div class="hbrand">סַדָּר</div><div class="hsub">עימוד חוברות ועלונים להדפסה</div></div>
-    <button class="hquick" id="homeModels">🗂 דגמי עלונים מוכנים<small>לדפדף בדגמים, לבחור אחד, ולהלביש עליו את הטקסט שלך</small></button>
-    <button class="hquick" id="homeQuick" style="background:#2e3138;border:1px solid #43464f">✍️ לכתוב או לזרוק קובץ<small>כותרת ומאמר, כותרת ומאמר — והעימוד נעשה לבד</small></button>
+    <button class="hquick" id="homeModels"><i class=ic-grid></i> דגמי עלונים מוכנים<small>לדפדף בדגמים, לבחור אחד, ולהלביש עליו את הטקסט שלך</small></button>
+    <button class="hquick" id="homeQuick" style="background:#2e3138;border:1px solid #43464f"><i class=ic-pen></i> לכתוב או לזרוק קובץ<small>כותרת ומאמר, כותרת ומאמר — והעימוד נעשה לבד</small></button>
     <button class="hnew" id="homeNew" style="background:#2e3138;border:1px solid #43464f;font-weight:400;font-size:14px;padding:11px">עבודה ריקה עם הגדרות ידניות</button>
     <div class="hsec" id="homeSec">העבודות שלי</div>
     <div id="homeList"></div>
-    <div style="display:flex;gap:8px"><button class="hload" id="homeBackup" style="flex:1;cursor:pointer;font-family:inherit">⬇ גיבוי כל העבודות</button>
-      <label class="hload" for="homeFile" style="flex:1">⬆ שחזור או פתיחה מקובץ</label></div>
+    <div style="display:flex;gap:8px"><button class="hload" id="homeBackup" style="flex:1;cursor:pointer;font-family:inherit"><i class=ic-dn></i> גיבוי כל העבודות</button>
+      <label class="hload" for="homeFile" style="flex:1"><i class=ic-up></i> שחזור או פתיחה מקובץ</label></div>
     <div id="homeBk" style="text-align:center;font-size:12px;color:#8f8a80;margin:6px 0 2px"></div>
     <input type="file" id="homeFile" accept=".json,application/json" style="display:none">
     <button class="hload" id="homeHelp" style="width:100%;margin-top:8px;cursor:pointer;font-family:inherit">איך עובדים עם האפליקציה — מדריך קצר</button>
@@ -1295,9 +1325,10 @@ body.canvas #scroller{padding-bottom:58dvh}
   <div class="qbody" id="qStep1">
     <div class="qhint"><b>כותבים כותרת, ומתחתיה את המאמר. שוב כותרת, ושוב מאמר.</b> בלי סימנים ובלי עיצוב — האפליקציה מזהה את המדורים ומעמדת לבד. אפשר גם לזרוק קובץ מוכן.</div>
     <textarea id="qText" placeholder="פרשת השבוע&#10;השבוע אנו קוראים...&#10;&#10;חיזוק באמונה&#10;רבנו אמר...&#10;&#10;בדיחות&#10;..."></textarea>
-    <label class="qfile" for="qFile">📄 או: בחירת קובץ — Word · TXT</label>
+    <label class="qfile" for="qFile"><i class=ic-file></i> או: בחירת קובץ — Word · TXT</label>
     <input type="file" id="qFile" accept=".txt,.md,.docx,.html,.htm" style="display:none">
     <button class="qgo" id="qNext">המשך ←</button>
+    <button class="qfile" id="qNext2" style="display:none;width:100%;font-family:inherit;cursor:pointer">לבדוק את המדורים והעיצוב</button>
   </div>
   <div class="qbody" id="qStep2" style="display:none">
     <div class="qsec">מה מכינים?</div>
@@ -1307,7 +1338,7 @@ body.canvas #scroller{padding-bottom:58dvh}
       <div class="qtypes three" id="qDes"></div>
     </div>
     <div id="qBanWrap">
-      <label class="qfile" for="qBan" id="qBanLbl" style="margin-top:9px">🖼 שער מתמונה משלי — בחירה מהגלריה</label>
+      <label class="qfile" for="qBan" id="qBanLbl" style="margin-top:9px"><i class=ic-img></i> שער מתמונה משלי — בחירה מהגלריה</label>
       <input type="file" id="qBan" accept="image/*" style="display:none">
     </div>
     <div class="qsec">שם <small id="qNameHint"></small></div>
@@ -1320,9 +1351,9 @@ body.canvas #scroller{padding-bottom:58dvh}
     </div>
     <div class="qsec">צבע</div>
     <div class="qpal" id="qPal"></div>
-    <div class="qsec">המדורים שזיהיתי <small id="qCount"></small></div>
+    <details id="qSecs"><summary>המדורים שזיהיתי <small id="qCount"></small></summary>
     <div class="qhint" style="margin-bottom:7px">מסומן = כותרת של מדור. אם זיהיתי לא נכון — מסמנים או מבטלים.</div>
-    <div id="qList"></div>
+    <div id="qList"></div></details>
     <button class="qgo" id="qMake">עמד לי את זה ←</button>
   </div>
 </div>
@@ -1378,7 +1409,7 @@ body.canvas #scroller{padding-bottom:58dvh}
 
 <div class="modal" id="help">
   <div class="sheetbox">
-    <h2>מדריך עבודה <span style="font-size:12px;font-weight:400;color:var(--muted)">· גרסה 7.6</span></h2>
+    <h2>מדריך עבודה <span style="font-size:12px;font-weight:400;color:var(--muted)">· גרסה 7.7</span></h2>
 
     <p style="background:var(--wine-soft);padding:9px 11px;border-radius:6px"><b>בקצרה:</b> בחר פורמט ← הכנס טקסט ← בחר צבע ← תצוגת הדפסה ← הדפסה. כל השאר הוא ליטוש.</p>
 
@@ -1439,7 +1470,7 @@ body.canvas #scroller{padding-bottom:58dvh}
     <p>בהקלדה הוא לא שומר כל אות בנפרד אלא כל «גל» של כתיבה — כך שלחיצה אחת מחזירה משפט שלם ולא אות בודדת.</p>
 
     <h3 style="font-family:'Frank Ruhl Libre',serif;margin:16px 0 6px">למה העמודים בתצוגה לא לפי הסדר</h3>
-    <p>בקונטרס מקופל, כל צד של דף A4 נושא שני עמודים <b>רחוקים זה מזה</b> — למשל עמוד 2 ליד העמוד האחרון. זה נכון ומכוון: אחרי הקיפול הכול מסתדר. כדי לבדוק את התוכן ברצף יש מתג <b>«📖 לפי סדר קריאה»</b> שמציג את העמודים אחד אחרי השני כמו בספר. זו תצוגה בלבד — ההדפסה תמיד יוצאת בסידור הנכון.</p>
+    <p>בקונטרס מקופל, כל צד של דף A4 נושא שני עמודים <b>רחוקים זה מזה</b> — למשל עמוד 2 ליד העמוד האחרון. זה נכון ומכוון: אחרי הקיפול הכול מסתדר. כדי לבדוק את התוכן ברצף יש מתג <b>«<i class=ic-book></i> לפי סדר קריאה»</b> שמציג את העמודים אחד אחרי השני כמו בספר. זו תצוגה בלבד — ההדפסה תמיד יוצאת בסידור הנכון.</p>
 
     <h3 style="font-family:'Frank Ruhl Libre',serif;margin:16px 0 6px">מצב עיצוב — סרגל אחד, דף גדול</h3>
     <p>במצב עיצוב נשארו רק שלושה פסים דקים, והדף מקבל כ‑87% מהמסך. בסרגל: מעבר בין עמודים, אחוז ההגדלה, <b>«עמוד ⌄»</b> ו<b>«+ תיבה»</b>.</p>
@@ -1509,15 +1540,19 @@ body.canvas #scroller{padding-bottom:58dvh}
   <div class="ppbox">
     <div class="ppbar">
       <button class="zbtn" id="ppClose">✕</button>
+      <button class="wsb" id="wsHome"><i class=ic-home></i> בית</button>
+      <button class="wsb" id="wsText"><i class=ic-pen></i> טקסט</button>
+      <button class="wsb" id="wsDes"><i class=ic-pal></i> עיצוב</button>
       <span id="ppInfo">—</span>
       <span class="sp"></span>
       <button class="zbtn" id="ppUndo" title="צעד אחורה">↶</button>
-      <button class="zbtn" id="ppOut" title="הקטנה">−</button>
-      <span id="ppZval" style="min-width:40px;text-align:center;font-size:12px;color:#cfcac0">100%</span>
-      <button class="zbtn" id="ppIn" title="הגדלה">+</button>
-      <button class="zbtn" id="ppFit" style="width:auto;padding:0 8px;font-size:12px" title="התאמה לרוחב המסך">התאמה</button>
+      <button class="zbtn" id="ppMore" title="עוד">⋯</button>
       <button class="tbtn primary" id="ppPrint">הדפסה</button>
     </div>
+    <div id="ppMoreRow"><button class="zbtn" id="ppOut" title="הקטנה">−</button>
+      <span id="ppZval" style="min-width:40px;text-align:center;font-size:12px;color:#cfcac0">100%</span>
+      <button class="zbtn" id="ppIn" title="הגדלה">+</button>
+      <button class="zbtn" id="ppFit" style="width:auto;padding:0 8px;font-size:12px" title="התאמה לרוחב המסך">התאמה</button><button id="ppAdv">הגדרות מתקדמות</button></div>
     <div class="ppscroll"><div id="ppHome"></div><div id="ppSizer"><div id="ppPages"></div></div></div>
   </div>
 </div>
@@ -3658,7 +3693,7 @@ function homeRender(){
 function setCurWork(n){
   CURWORK=n||"";
   const el=$("#curWork");
-  if(el)el.textContent=CURWORK?CURWORK:"עימוד חוברות · 7.6";
+  if(el)el.textContent=CURWORK?CURWORK:"עימוד חוברות · 7.7";
   const wn=$("#workName"); if(wn)wn.value=CURWORK;
 }
 function newWorkAs(n,over){
@@ -3701,7 +3736,7 @@ function openWork(n){
   buildGalleries(); paint(); paintH(); render(); save();
   workRender();
   setMode(CFG.uiMode||"simple");
-  homeHide();
+  homeHide(); if(CFG.qk)wsOpen();
 }
 $("#btnHome").onclick=()=>{ persistWork(); homeShow(); };
 $("#homeNew").onclick=newWork;
@@ -5258,7 +5293,7 @@ function qPaint2(){
   const news=(QK.type==="alon"||QK.type==="iton");
   $("#qDesWrap").style.display=news?"":"none"; $("#qInfoWrap").style.display=news?"":"none";
   $("#qBanWrap").style.display=news?"":"none";
-  $("#qBanLbl").innerHTML=QK.banner?'✓ נבחרה תמונת שער — <u>לחיצה להחלפה</u> · <span id="qBanX" style="color:#f0bdb6">הסרה</span>':'🖼 שער מתמונה משלי — בחירה מהגלריה';
+  $("#qBanLbl").innerHTML=QK.banner?'✓ נבחרה תמונת שער — <u>לחיצה להחלפה</u> · <span id="qBanX" style="color:#f0bdb6">הסרה</span>':'<i class=ic-img></i> שער מתמונה משלי — בחירה מהגלריה';
   $("#qDes").innerHTML=Q_DESIGNS.map(d=>'<button data-qd="'+d.k+'" class="'+(QK.design===d.k?"on":"")+'"><span class="qth">'+qdThumb(d.k)+'</span>'+d.n+'</button>').join("");
   $("#qPal").innerHTML=PALETTES.map(p=>'<button data-qp="'+p.k+'" title="'+p.n+'" class="'+(QK.pal===p.k?"on":"")+'" style="background:'+p.c.colMast+'"></button>').join("");
   $("#qNameHint").textContent={alon:"יופיע בראש העלון",iton:"שם העיתון, בראש העמוד",kuntres:"יופיע על השער",book:"יופיע על השער"}[QK.type];
@@ -5271,8 +5306,11 @@ function qPaint2(){
   $("#qList").innerHTML=h||'<div class="qhint">לא מצאתי שורות קצרות שנראות כמו כותרות. הטקסט יעומד כמאמר אחד רצוף.</div>';
   $("#qCount").textContent=n?("· "+n):"";
 }
-function qOpen(edit){
-  QK.edit=!!edit;
+function wsOpen(){ if(!CFG.qk)return; document.body.classList.add("ws"); ZPP.z=null; ppHomeOpen=false; $("#pp").classList.add("on"); setTimeout(ppRender,30); }
+function wsLeave(){ ppFlush(); ppPick=null; ppPickBar(); $("#pp").classList.remove("on"); $("#ppMoreRow").classList.remove("on"); document.body.classList.remove("ws"); }
+function qOpen(edit,step){
+  QK.edit=!!edit; QK.direct2=false;
+  if($("#pp").classList.contains("on"))ppFlush();
   if(edit&&CFG.qk){ $("#qText").value=CFG.qk.raw||""; QK.type=CFG.qk.type||"alon"; QK.pal=CFG.palette||"wine";
     QK.yes=Object.assign({},CFG.qk.yes||{}); QK.no=Object.assign({},CFG.qk.no||{}); QK.lines=CFG.qk.lines||[];
     QK.design=CFG.qk.design||"classic"; $("#qInfo").value=CFG.qdInfo||""; $("#qFoot").value=CFG.qdFoot||"";
@@ -5281,7 +5319,11 @@ function qOpen(edit){
   QK.fromFile=!!(edit&&CFG.qk&&CFG.qk.fromFile);
   $("#qStep1").style.display=""; $("#qStep2").style.display="none";
   $("#qTitle").textContent=edit?"עריכת הטקסט":"כתיבה חופשית";
+  $("#qNext").textContent=edit?"עדכון העימוד ←":"המשך ←"; $("#qNext2").style.display=edit?"":"none";
+  $("#qSecs").open=false;
+  $("#quick").classList.toggle("over",$("#pp").classList.contains("on"));
   $("#quick").classList.add("on");
+  if(edit&&step===2){ qToStep2(); if($("#qStep2").style.display!=="none"){ QK.direct2=true; $("#qTitle").textContent="עיצוב"; } }
 }
 function qClose(){ $("#quick").classList.remove("on"); }
 function qToStep2(){
@@ -5379,14 +5421,20 @@ function qMake(){
   paint(); paintH(); render();
   /* ספר או חוברת עבים — מחברות נבחרות לבד */
   if(CFG.out==="booklet"&&ALL.length>40){ CFG.sigSize=16; paint(); render(); }
-  save(); qClose(); homeHide(); setMode("simple"); setView("preview"); qBtn();
+  save(); qClose(); homeHide(); setMode("simple"); setView("preview"); qBtn(); wsOpen();
   setTimeout(()=>{ try{ ZED.reset(); }catch(e){} },120);
 }
 function qBtn(){ const b=$("#btnQuick"); if(b)b.style.display=(CFG.qk&&!document.body.classList.contains("canvas"))?"":"none"; }
 $("#homeQuick").onclick=()=>qOpen(false);
 $("#btnQuick").onclick=()=>qOpen(true);
-$("#qBack").onclick=()=>{ if($("#qStep2").style.display!=="none"){ $("#qStep2").style.display="none"; $("#qStep1").style.display=""; } else qClose(); };
-$("#qNext").onclick=qToStep2;
+$("#qBack").onclick=()=>{ if($("#qStep2").style.display!=="none"&&!QK.direct2){ $("#qStep2").style.display="none"; $("#qStep1").style.display=""; } else qClose(); };
+$("#qNext").onclick=()=>{ if(!QK.edit)return qToStep2(); qToStep2(); if($("#qStep2").style.display!=="none")qMake(); };
+$("#qNext2").onclick=qToStep2;
+$("#wsHome").onclick=()=>{ wsLeave(); persistWork(); homeShow(); };
+$("#wsText").onclick=()=>qOpen(true);
+$("#wsDes").onclick=()=>qOpen(true,2);
+$("#ppMore").onclick=()=>$("#ppMoreRow").classList.toggle("on");
+$("#ppAdv").onclick=()=>{ wsLeave(); };
 $("#qMake").onclick=qMake;
 $("#qText").addEventListener("input",()=>{ QK.fromFile=false; });
 $("#qTypes").addEventListener("click",e=>{ const b=e.target.closest("[data-qt]"); if(!b)return; QK.type=b.dataset.qt;
@@ -5664,7 +5712,7 @@ $("#fPick").onclick=()=>{
 /* ===== תמונה בתוך הטקסט, מתוך תצוגת ההדפסה ===== */
 let PPIMG=null;
 function qkMirror(paraLine,marker,remove){
-  /* שומר את התמונה גם בטקסט החופשי, כדי ש«✍️ טקסט» לא ימחק אותה */
+  /* שומר את התמונה גם בטקסט החופשי, כדי ש«טקסט» לא ימחק אותה */
   if(!CFG.qk)return;
   const key=String(paraLine||"").replace(/^#+\s+/,"").trim();
   if(remove){
@@ -5894,7 +5942,7 @@ var ppHomeOpen=false;
 function ppHomeRender(g,warn){
   const host=$("#ppHome"); if(!host)return;
   if(!ppHomeOpen&&!(ppRead&&CFG.out!=="pages")){
-    host.innerHTML='<button id="ppHomeTg" class="pphtg">🖨 הוראות הדפסה, דו־צדדי ובית דפוס ⌄</button>'+
+    host.innerHTML='<button id="ppHomeTg" class="pphtg"><i class=ic-prn></i> הוראות הדפסה, דו־צדדי ובית דפוס ⌄</button>'+
       '<div class="pphint">לחיצה על כל קטע בעלון פותחת אותו לעריכה</div>';
     $("#ppHomeTg").onclick=()=>{ ppHomeOpen=true; ppRender(); };
     return;
@@ -5909,7 +5957,7 @@ function ppHomeRender(g,warn){
   if(ppRead&&folded){
     h+='<div class="ppcard"><h5>לפי סדר קריאה</h5>'+
       'כך ייראו העמודים אחרי הקיפול — אחד אחרי השני, כמו בספר. זו לא צורת ההדפסה.'+
-      seg("ppView",[["0","🖨 סידור להדפסה"],["1","📖 לפי סדר קריאה"]],"1","two")+'</div>';
+      seg("ppView",[["0","<i class=ic-prn></i> סידור להדפסה"],["1","<i class=ic-book></i> לפי סדר קריאה"]],"1","two")+'</div>';
     host.innerHTML=h; ppHomeBind(); return;
   }
 
@@ -5963,7 +6011,7 @@ function ppHomeRender(g,warn){
   if(folded){
     h+='<div class="ppcard"><h5>למה העמודים לא לפי הסדר?</h5>'+
       'בכל צד של דף מופיעים שני עמודים <b>רחוקים זה מזה</b> — למשל עמוד 2 ליד העמוד האחרון. זה נכון ומכוון: אחרי הקיפול הכול מסתדר לפי הסדר. לבדיקת התוכן ברצף:'+
-      seg("ppView",[["0","🖨 סידור להדפסה"],["1","📖 לפי סדר קריאה"]],"0","two")+'</div>';
+      seg("ppView",[["0","<i class=ic-prn></i> סידור להדפסה"],["1","<i class=ic-book></i> לפי סדר קריאה"]],"0","two")+'</div>';
   }
 
   if(folded){
@@ -6043,7 +6091,7 @@ function ppRange(A,ln){
 }
 function ppRun(A,i){ let s0=i,e=i+1; while(s0>0&&A[s0-1].trim())s0--; while(e<A.length&&A[e].trim())e++; return [s0,e]; }
 function qkSyncFromMd(txt){
-  /* אחרי עריכה ישירה, «✍️ טקסט» ימשיך מאותו מצב ולא מהטקסט הישן */
+  /* אחרי עריכה ישירה, «טקסט» ימשיך מאותו מצב ולא מהטקסט הישן */
   if(!CFG.qk)return;
   const yes={},no={},out=[], T=CFG.qk.type, A=String(txt).split("\n");
   if(CFG.qdLead){ out.push(CFG.qdLead); yes[CFG.qdLead]=1; if(CFG.qdDeck)out.push(CFG.qdDeck); }
@@ -6086,17 +6134,17 @@ function ppPickBar(){
        '<textarea id="pkTxt" rows="3" dir="rtl">'+E(plain)+'</textarea>';
   } else if(isImg){
     const pt=L[ln].trim().slice(7,-1).split("|");
-    h+='<div class="pkt">🖼 תמונה · גובה '+(+pt[1]||45)+' מ״מ · '+(pt[4]==="w"?"הטקסט עוטף":"ברוחב הטור")+'</div>'+
+    h+='<div class="pkt"><i class=ic-img></i> תמונה · גובה '+(+pt[1]||45)+' מ״מ · '+(pt[4]==="w"?"הטקסט עוטף":"ברוחב הטור")+'</div>'+
        '<div class="pkact"><button data-im="-">קטנה −</button><button data-im="+">גדולה +</button><button data-im="w">'+(pt[4]==="w"?"לרוחב הטור":"שהטקסט יעטוף")+'</button></div>';
   } else h+='<div class="pkt">✦ '+(isOrn?"עיטור מפריד":"מעבר עמוד")+'</div>';
   const ab=(attr,ic,t,cls)=>'<button '+attr+' class="'+(cls||"")+'" title="'+t+'"><i>'+ic+'</i>'+t+'</button>';
   h+='<div class="pkact">'+
      (isTxt?ab('data-ed="add"',"＋","פסקה"):"")+
-     (isTxt?ab('data-px="img"',"🖼","תמונה",PPED.sub==="img"?"on":""):"")+
+     (isTxt?ab('data-px="img"',"<i class=ic-img></i>","תמונה",PPED.sub==="img"?"on":""):"")+
      ((isTxt||isOrn)?ab('data-px="orn"',"✦","עיטור",PPED.sub==="orn"||isOrn?"on":""):"")+
      (isTxt?ab('data-pk="brk"',"⤓",isBrk?"בטל עמוד":"עמוד חדש",isBrk?"on":""):"")+
      ab('data-ed="up"',"↑","למעלה")+ab('data-ed="down"',"↓","למטה")+
-     (isImg?ab('data-pk="delimg"',"🗑","מחיקה","dng"):ab('data-ed="del"',"🗑","מחיקה","dng"))+
+     (isImg?ab('data-pk="delimg"',"<i class=ic-del></i>","מחיקה","dng"):ab('data-ed="del"',"<i class=ic-del></i>","מחיקה","dng"))+
      ab('data-pk="x"',"✓","סיום","ok")+'</div>';
   if(isTxt&&PPED.sub==="img")h+='<div class="pksub"><button data-pi="w">הטקסט עוטף את התמונה</button><button data-pi="f">תמונה ברוחב הטור</button></div>';
   if(PPED.sub==="orn"||isOrn)h+='<div class="pko" style="margin-top:8px">'+
@@ -6211,7 +6259,7 @@ $("#preview").addEventListener("click",e=>{
   pickImageFor(id);
 });
 $("#btnPP").onclick=()=>{ ZPP.z=null; $("#pp").classList.add("on"); setTimeout(ppRender,30); };
-$("#ppClose").onclick=()=>{ ppFlush(); ppPick=null; ppPickBar(); $("#pp").classList.remove("on"); };
+$("#ppClose").onclick=wsLeave;
 $("#ppPrint").onclick=()=>{
   if(CFG.duplex==="manual"){
     if(!confirm("בחרת הדפסה ידנית.\nעדיף ללחוץ «הדפס צד א׳» ואחר כך «הדפס צד ב׳».\nלהדפיס בכל זאת הכול ברצף?"))return;
